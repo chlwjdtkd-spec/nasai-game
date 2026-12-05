@@ -1,0 +1,1 @@
+{"name":"nasai-3d-floor","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test test.mjs"},"dependencies":{"three":"0.187.0"}}
