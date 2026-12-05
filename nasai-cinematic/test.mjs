@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import fs from 'node:fs';import vm from 'node:vm';import {questions,mission,answerFor} from './questions.mjs';
+const require=createRequire(import.meta.url),engine=require('../nasai-v4/engine.js');
+const context={window:{}};vm.runInNewContext(fs.readFileSync(new URL('../nasai-v4/foods.js',import.meta.url),'utf8'),context);const foods=context.window.NASAI_FOODS;
+test('합의된 14개 문항과 수정 문구를 보존한다',()=>{assert.equal(questions.length,14);assert.equal(questions.filter(q=>q.kind==='기본').length,8);assert.ok(questions.every(q=>q.choices.length===2));assert.equal(questions[0].choices[0][0],'격하게 아무것도 하지 않겠어.');assert.equal(questions[9].choices[1][0],'캬~ 깊다, 깊어.');assert.equal(questions[12].choices[1][0],'맛이 깔끔해 보이고 부담이 없는 거!')});
+test('첫 문항 두 선택지가 기존 엔진 값에 연결된다',()=>{const q=mission();assert.equal(q.choices.length,2);assert.deepEqual(answerFor(q,0),{mood:'comfort'});assert.deepEqual(answerFor(q,1),{mood:'change'});assert.throws(()=>answerFor(q,2))});
+test('각 답변은 보존된 399개 음식 엔진에 입력된다',()=>{assert.equal(foods.length,399);const q=mission();for(const i of [0,1]){const a=answerFor(q,i);assert.equal(engine.ranked(foods,a).length,399);assert.equal(Object.keys(a).length,1)}});
+
+import {shotTimeline} from './shot-timeline.mjs';
+test('탄환 비행, 명중과 답변 표시의 순서가 유지된다',()=>{assert.deepEqual(shotTimeline(0),{flight:0,impact:false,done:false});assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(2800).impact,true);assert.equal(shotTimeline(2800).done,false);assert.equal(shotTimeline(4500).done,true)});
