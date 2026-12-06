@@ -5,7 +5,7 @@ test('합의된 14개 문항과 수정 문구를 보존한다',()=>{assert.equal
 test('첫 문항 두 선택지가 기존 엔진 값에 연결된다',()=>{const q=mission();assert.equal(q.choices.length,2);assert.deepEqual(answerFor(q,0),{mood:'comfort'});assert.deepEqual(answerFor(q,1),{mood:'change'});assert.throws(()=>answerFor(q,2))});
 test('각 답변은 보존된 399개 음식 엔진에 입력된다',()=>{assert.equal(foods.length,399);const q=mission();for(const i of [0,1]){const a=answerFor(q,i);assert.equal(engine.ranked(foods,a).length,399);assert.equal(Object.keys(a).length,1)}});
 
-import {shotTimeline,shotCameraPosition} from './shot-timeline.mjs';
+import {shotTimeline,shotCameraPosition,shotCurve} from './shot-timeline.mjs';
 test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(500).phase,'muzzle');assert.equal(shotTimeline(720).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(3920).impact,true);assert.equal(shotTimeline(3920).done,false);assert.equal(shotTimeline(5700).done,true)});
 
 import {defaults,cleanSettings} from './editor-settings.mjs';
@@ -19,4 +19,4 @@ test('조이스틱은 프레임 시간과 감도에 따라 움직이고 확대 �
 import {isDrag,isQuickClick} from './aim-gesture.mjs';
 test('작은 흔들림은 클릭이고 드래그나 긴 누름은 발사하지 않는다',()=>{assert.equal(isDrag(0,0,3,3),false);assert.equal(isDrag(0,0,3,4),true);assert.equal(isQuickClick(false,200),true);assert.equal(isQuickClick(true,100),false);assert.equal(isQuickClick(false,400),false)});
 
-test('탄환 추적 카메라는 목표 정면을 유지하며 앞으로 이동한다',()=>{const target={x:.62,y:1.55};const a=shotCameraPosition(target,10),b=shotCameraPosition(target,0),c=shotCameraPosition(target,-11.9,1);assert.equal(a.x,target.x);assert.equal(b.x,target.x);assert.equal(c.y,target.y);assert.ok(a.z>b.z&&b.z>c.z)});
+test('탄환이 아래에서 곡선으로 올라와 목표에 맞고 카메라는 정면을 유지한다',()=>{const from={x:.62,y:1.2,z:10},target={x:.62,y:1.55,z:-11.9},a=shotCurve(from,target,0),b=shotCurve(from,target,.5),c=shotCurve(from,target,1);assert.deepEqual(a,from);assert.deepEqual(c,target);assert.ok(b.y>from.y&&b.y<(from.y+target.y)/2);const camera=shotCameraPosition(target,b,.5);assert.equal(camera.x,target.x);assert.ok(camera.z>b.z)});
