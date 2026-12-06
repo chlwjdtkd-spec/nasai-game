@@ -7,3 +7,6 @@ test('각 답변은 보존된 399개 음식 엔진에 입력된다',()=>{assert.
 
 import {shotTimeline} from './shot-timeline.mjs';
 test('탄환 비행, 명중과 답변 표시의 순서가 유지된다',()=>{assert.deepEqual(shotTimeline(0),{flight:0,impact:false,done:false});assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(2800).impact,true);assert.equal(shotTimeline(2800).done,false);assert.equal(shotTimeline(4500).done,true)});
+
+import {defaults,cleanSettings} from './editor-settings.mjs';
+test('편집 설정은 기본값을 유지하고 잘못된 입력을 제한한다',()=>{assert.deepEqual(cleanSettings(null),defaults);const x=cleanSettings({scopeFov:0,buildingScale:100,sensitivity:-2,partnerX:250,tint:'invalid',cameraY:NaN});assert.equal(x.scopeFov,1);assert.equal(x.buildingScale,3);assert.equal(x.sensitivity,.1);assert.equal(x.partnerX,250);assert.equal(x.tint,'#ffffff');assert.equal(x.cameraY,0)});

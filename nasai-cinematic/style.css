@@ -10,3 +10,5 @@ body:has(#hud[hidden]) .aim-dot{display:none}
 .rooftop-companion{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}.rooftop-floor{position:absolute;bottom:0;left:0;right:0;height:13%;background:linear-gradient(0deg,#101a23 0%,#1a2934 45%,#60717c 47%,#192b36 51%,transparent 54%);filter:drop-shadow(0 -2px 5px #0009)}.rooftop-companion img{position:absolute;height:min(65vh,720px);right:0;bottom:3%;filter:drop-shadow(-14px 10px 12px #000a)}
 
 .hit-confirm .cinema:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff8d6d9 0%,#ffb34077 18%,transparent 55%);animation:impact-burst .55s ease-out forwards}.hit-confirm #scene{animation:impact-shake .38s ease-out}@keyframes impact-burst{to{opacity:0;transform:scale(1.5)}}@keyframes impact-shake{10%{transform:translate(9px,-7px)}30%{transform:translate(-8px,5px)}55%{transform:translate(5px,-3px)}100%{transform:none}}
+
+.mission,.partner{transform:translate(var(--dev-ui-x,0px),var(--dev-ui-y,0px)) scale(var(--dev-ui-scale,1));transform-origin:top left}
