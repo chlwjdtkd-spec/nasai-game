@@ -13,3 +13,6 @@
 수정하기 전에 **현재 화면을 수정 전으로 저장**을 누른다. 화면 요소 이동 또는 펜·직선·화살표·원·사각형·영역 강조·텍스트·지우개로 화면에 표시한다. 참고 이미지를 첨부하고 전후·참고 비교를 누를 수 있다. ZIP 내보내기로 `before.png`, `current.png`, `annotated.png`, `settings.json`, `feedback.json`, 선택한 참고 이미지를 저장한다. ZIP을 Work에 전달하면 화면과 좌표·메모를 함께 읽을 수 있고, ZIP 불러오기로 편집을 이어갈 수 있다. 수정 전 캡처 없이 내보내면 현재 화면이 수정 전 이미지로 저장되며 `feedback.json`에 표시한다.
 
 도시와 목표 건물은 한 장의 배경 이미지라 따로 움직이지 않는다. 밝기는 장면 전체에 적용되는 화면 밝기이고, 조명 위치를 따로 수정하지 않는다. 로봇·요원도 이미지 기반이다. 편집 모드는 이 PC에서만 실행하는 개발 도구이며 로그인 기반 보안 기능이 아니다.
+
+
+발사음 `assets/rifle-shot.mp3`: The Free Firearm Sound Library의 [Tikka Model T3 근거리 단발 녹음 W_29P.wav](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/blob/main/Prepared%20SFX/Tikka/W_29P.wav), 제작 Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, [CC0 1.0](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/blob/main/LICENSE). 원본 0.55초부터 2초를 발췌해 음량을 낮추고 MP3로 변환했다. 파일을 불러올 수 없는 경우 기존 합성음을 대신 사용한다.

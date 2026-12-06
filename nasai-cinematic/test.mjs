@@ -5,8 +5,8 @@ test('합의된 14개 문항과 수정 문구를 보존한다',()=>{assert.equal
 test('첫 문항 두 선택지가 기존 엔진 값에 연결된다',()=>{const q=mission();assert.equal(q.choices.length,2);assert.deepEqual(answerFor(q,0),{mood:'comfort'});assert.deepEqual(answerFor(q,1),{mood:'change'});assert.throws(()=>answerFor(q,2))});
 test('각 답변은 보존된 399개 음식 엔진에 입력된다',()=>{assert.equal(foods.length,399);const q=mission();for(const i of [0,1]){const a=answerFor(q,i);assert.equal(engine.ranked(foods,a).length,399);assert.equal(Object.keys(a).length,1)}});
 
-import {shotTimeline,shotCameraPosition,shotCurve} from './shot-timeline.mjs';
-test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(120).phase,'muzzle');assert.equal(shotTimeline(360).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(3560).impact,true);assert.equal(shotTimeline(3560).done,false);assert.equal(shotTimeline(5340).done,true)});
+import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-timeline.mjs';
+test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(260).phase,'muzzle');assert.equal(shotTimeline(500).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(3700).impact,true);assert.equal(shotTimeline(3700).done,false);assert.equal(shotTimeline(5480).done,true)});
 
 import {defaults,cleanSettings} from './editor-settings.mjs';
 test('편집 설정은 기본값을 유지하고 잘못된 입력을 제한한다',()=>{assert.deepEqual(cleanSettings(null),defaults);const x=cleanSettings({scopeFov:0,buildingScale:100,sensitivity:-2,partnerX:250,tint:'invalid',cameraY:NaN});assert.equal(x.scopeFov,1);assert.equal(x.buildingScale,3);assert.equal(x.sensitivity,.1);assert.equal(x.partnerX,250);assert.equal(x.tint,'#ffffff');assert.equal(x.cameraY,0)});
@@ -16,9 +16,11 @@ test('조이스틱 방향과 대각선 거리는 반경을 넘지 않는다',()=
 
 test('조이스틱은 프레임 시간과 감도에 따라 움직이고 확대 시 정밀하게 이동한다',()=>{const a={x:1,y:-.5};const wide=joystickDelta(a,.02,false,1),zoom=joystickDelta(a,.02,true,1);assert.equal(wide.x,.076);assert.equal(wide.y,.038);assert.ok(zoom.x<wide.x);assert.deepEqual(joystickDelta(a,0,false,1),{x:0,y:0});assert.equal(joystickDelta(a,1,false,1).x,joystickDelta(a,.05,false,1).x)});
 
-import {isDrag,isQuickClick} from './aim-gesture.mjs';
+import {isDrag,isQuickClick,floorAim} from './aim-gesture.mjs';
 test('작은 흔들림은 클릭이고 드래그나 긴 누름은 발사하지 않는다',()=>{assert.equal(isDrag(0,0,3,3),false);assert.equal(isDrag(0,0,3,4),true);assert.equal(isQuickClick(false,200),true);assert.equal(isQuickClick(true,100),false);assert.equal(isQuickClick(false,400),false)});
 
 test('탄환이 아래에서 곡선으로 올라와 목표에 맞고 카메라는 정면을 유지한다',()=>{const from={x:.62,y:1.2,z:10},target={x:.62,y:1.55,z:-11.9},a=shotCurve(from,target,0),b=shotCurve(from,target,.5),c=shotCurve(from,target,1);assert.deepEqual(a,from);assert.deepEqual(c,target);assert.ok(b.y>from.y&&b.y<(from.y+target.y)/2);const camera=shotCameraPosition(target,b,.5);assert.equal(camera.x,target.x);assert.ok(camera.z>b.z)});
 
 test('탄환은 총구 쪽에서 출발해 목표 중앙으로 향한다',()=>{const a={x:.70,y:1.2,z:10},b={x:.62,y:1.55,z:-11.9};const mid=shotCurve(a,b,.5);assert.ok(mid.x>b.x&&mid.x<a.x);assert.deepEqual(shotCurve(a,b,1),b)});
+
+test('조준경 전환은 부드럽고 시작 조준은 설정된 목표층을 향한다',()=>{assert.equal(revealProgress(0),0);assert.equal(revealProgress(130),.5);assert.equal(revealProgress(260),1);assert.deepEqual(floorAim({buildingX:2,buildingY:1,buildingScale:2,angleX:.5,angleY:.2},0,1.6),{x:1.5,y:4})});
