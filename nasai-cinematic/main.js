@@ -1,5 +1,5 @@
 import {defaults} from './editor-settings.mjs';
-import {joystickVector} from './joystick.mjs';
+import {joystickVector,joystickDelta} from './joystick.mjs';
 import {createScene} from './scene.js';
 import {mission,answerFor} from './questions.mjs';
 const $=s=>document.querySelector(s),ui={intro:$('#intro'),hud:$('#hud'),result:$('#result'),partner:$('#partner'),scope:$('#scope'),question:$('#question'),choice:$('#scope-choice'),id:$('#scope-id'),zoom:$('#zoom'),fire:$('#fire'),answer:$('#answer'),error:$('#error')};
@@ -27,7 +27,7 @@ stick.addEventListener('pointerdown',e=>{if(mode!=='playing'||pointer!==null)ret
 stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveStick(e)});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(e.pointerId===pointer)releaseStick()});
 window.addEventListener('blur',releaseStick);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick()});
-function steer(now){const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;if(mode==='playing'&&pointer!==null){const speed=(world.state.zoom?.12:2.2)*settings.sensitivity;world.pan(axis.x*speed*dt,-axis.y*speed*dt)}requestAnimationFrame(steer)}requestAnimationFrame(steer);
+function steer(now){const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;if(mode==='playing'&&pointer!==null){const delta=joystickDelta(axis,dt,world.state.zoom,settings.sensitivity);world.pan(delta.x,delta.y,true)}requestAnimationFrame(steer)}requestAnimationFrame(steer);
 canvas.addEventListener('pointerdown',e=>{if(e.button===0)fire()});
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();zoom(!world.state.zoom)});
 window.addEventListener('keydown',e=>{if(mode!=='playing')return;if(e.key==='ArrowLeft')target(0);if(e.key==='ArrowRight')target(1);if(e.key===' '){e.preventDefault();zoom(!world.state.zoom)}if(e.key==='Enter'&&world.state.zoom){e.preventDefault();fire()}});
