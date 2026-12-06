@@ -1,5 +1,6 @@
 import {defaults} from './editor-settings.mjs';
 import {joystickVector,joystickDelta} from './joystick.mjs';
+import {isDrag,isQuickClick} from './aim-gesture.mjs';
 import {createScene} from './scene.js';
 import {mission,answerFor} from './questions.mjs';
 const $=s=>document.querySelector(s),ui={intro:$('#intro'),hud:$('#hud'),result:$('#result'),partner:$('#partner'),scope:$('#scope'),question:$('#question'),choice:$('#scope-choice'),id:$('#scope-id'),zoom:$('#zoom'),fire:$('#fire'),answer:$('#answer'),error:$('#error')};
@@ -28,7 +29,12 @@ stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveStick(e)})
 for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(e.pointerId===pointer)releaseStick()});
 window.addEventListener('blur',releaseStick);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick()});
 function steer(now){const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;if(mode==='playing'&&pointer!==null){const delta=joystickDelta(axis,dt,world.state.zoom,settings.sensitivity);world.pan(delta.x,delta.y,true)}requestAnimationFrame(steer)}requestAnimationFrame(steer);
-canvas.addEventListener('pointerdown',e=>{if(e.button===0)fire()});
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0||mode!=='playing')return;if(e.pointerType!=='mouse'){fire();return}drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,lastX:e.clientX,lastY:e.clientY,started:performance.now(),moved:false};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&isDrag(drag.startX,drag.startY,e.clientX,e.clientY))drag.moved=true;if(!drag.moved)return;const dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY,factor=(world.state.zoom?.0015:.025)*settings.sensitivity;world.pan(dx*factor,-dy*factor,true);drag.lastX=e.clientX;drag.lastY=e.clientY});
+canvas.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const click=isQuickClick(drag.moved,performance.now()-drag.started);drag=null;if(click)fire()});
+for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(drag?.id===e.pointerId)drag=null});
+window.addEventListener('blur',()=>{drag=null});
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();zoom(!world.state.zoom)});
 window.addEventListener('keydown',e=>{if(mode!=='playing')return;if(e.key==='ArrowLeft')target(0);if(e.key==='ArrowRight')target(1);if(e.key===' '){e.preventDefault();zoom(!world.state.zoom)}if(e.key==='Enter'&&world.state.zoom){e.preventDefault();fire()}});
 function ambience(now){if(mode==='playing'&&world.state.zoom)updateChoice();if(mode==='playing'&&world.state.zoom&&now-lastSound>1500){tone(63,.13,.013);setTimeout(()=>{if(mode==='playing'&&world.state.zoom)tone(48,.17,.011)},180);lastSound=now;heartbeat++;if(heartbeat%2===0)breathe()}requestAnimationFrame(ambience)}requestAnimationFrame(ambience);

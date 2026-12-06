@@ -15,3 +15,6 @@ import {joystickVector,joystickDelta} from './joystick.mjs';
 test('조이스틱 방향과 대각선 거리는 반경을 넘지 않는다',()=>{assert.deepEqual(joystickVector(0,0,50),{x:0,y:0});assert.deepEqual(joystickVector(25,-25,50),{x:.5,y:-.5});const diagonal=joystickVector(100,100,50);assert.ok(Math.abs(Math.hypot(diagonal.x,diagonal.y)-1)<1e-10);assert.deepEqual(joystickVector(1,1,0),{x:0,y:0})});
 
 test('조이스틱은 프레임 시간과 감도에 따라 움직이고 확대 시 정밀하게 이동한다',()=>{const a={x:1,y:-.5};const wide=joystickDelta(a,.02,false,1),zoom=joystickDelta(a,.02,true,1);assert.equal(wide.x,.076);assert.equal(wide.y,.038);assert.ok(zoom.x<wide.x);assert.deepEqual(joystickDelta(a,0,false,1),{x:0,y:0});assert.equal(joystickDelta(a,1,false,1).x,joystickDelta(a,.05,false,1).x)});
+
+import {isDrag,isQuickClick} from './aim-gesture.mjs';
+test('작은 흔들림은 클릭이고 드래그나 긴 누름은 발사하지 않는다',()=>{assert.equal(isDrag(0,0,3,3),false);assert.equal(isDrag(0,0,3,4),true);assert.equal(isQuickClick(false,200),true);assert.equal(isQuickClick(true,100),false);assert.equal(isQuickClick(false,400),false)});
