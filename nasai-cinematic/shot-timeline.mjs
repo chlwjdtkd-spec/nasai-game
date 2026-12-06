@@ -1,6 +1,6 @@
 export function shotTimeline(elapsed){
- const t=Math.max(0,elapsed),flight=Math.max(0,Math.min(1,(t-720)/3200));
- return {phase:t<500?'aim':t<720?'muzzle':t<3920?'flight':t<5700?'impact':'done',flight,impact:t>=3920,done:t>=5700};
+ const t=Math.max(0,elapsed),flight=Math.max(0,Math.min(1,(t-360)/3200));
+ return {phase:t<120?'aim':t<360?'muzzle':t<3560?'flight':t<5340?'impact':'done',flight,impact:t>=3560,done:t>=5340};
 }
 export function shotCurve(from,to,progress){
  const t=Math.max(0,Math.min(1,progress));
