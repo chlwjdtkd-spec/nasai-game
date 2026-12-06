@@ -1,7 +1,7 @@
 import {defaults} from './editor-settings.mjs';
 import {joystickVector,joystickDelta} from './joystick.mjs';
 import {isDrag,isQuickClick} from './aim-gesture.mjs';
-import {createScene} from './scene.js?v=4';
+import {createScene} from './scene.js?v=9';
 import {mission,answerFor} from './questions.mjs';
 const $=s=>document.querySelector(s),ui={intro:$('#intro'),hud:$('#hud'),result:$('#result'),partner:$('#partner'),scope:$('#scope'),question:$('#question'),choice:$('#scope-choice'),id:$('#scope-id'),zoom:$('#zoom'),fire:$('#fire'),answer:$('#answer'),error:$('#error')};
 let settings={...defaults};let world,mode='intro',q,answer=null,audio=null,heartbeat=0,lastSound=0;
