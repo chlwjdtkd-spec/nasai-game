@@ -1,4 +1,5 @@
 import {defaults} from './editor-settings.mjs';
+import {joystickVector} from './joystick.mjs';
 import {createScene} from './scene.js';
 import {mission,answerFor} from './questions.mjs';
 const $=s=>document.querySelector(s),ui={intro:$('#intro'),hud:$('#hud'),result:$('#result'),partner:$('#partner'),scope:$('#scope'),question:$('#question'),choice:$('#scope-choice'),id:$('#scope-id'),zoom:$('#zoom'),fire:$('#fire'),answer:$('#answer'),error:$('#error')};
@@ -18,13 +19,18 @@ function fire(){if(mode!=='playing'||!world.state.zoom||!isLocked())return;const
 $('#start').addEventListener('click',()=>{mode='playing';world.enter();ui.intro.hidden=true;ui.hud.hidden=false;ui.partner.hidden=false;$('#rooftop-companion').hidden=false;tone(340,.08,.01)});
 ui.zoom.addEventListener('click',()=>zoom(!world.state.zoom));$('#left').addEventListener('click',()=>target(0));$('#right').addEventListener('click',()=>target(1));ui.fire.addEventListener('click',fire);
 $('#again').addEventListener('click',()=>{ui.result.hidden=true;ui.hud.hidden=false;ui.partner.hidden=false;$('#rooftop-companion').hidden=false;mode='playing';answer=null;world.reset();world.zoom(false);$('#cinema').hidden=true;$('#partner-dialogue').textContent='오늘의 메뉴 녀석을 잡으시려면 37층의 적부터 제거해야 합니다.';ui.scope.hidden=true;ui.zoom.textContent='조준경 켜기';ui.fire.disabled=true;$('#guide').textContent='빛나는 창을 바라본 뒤 조준경을 켜 주세요.';world.state.targetX=0;world.state.targetY=0;world.state.chosen=-1;delete window.nasaiFloorResult});
-const canvas=$('#scene');let mouseReady=false;
-canvas.addEventListener('pointerenter',()=>{mouseReady=false});
-canvas.addEventListener('pointerleave',()=>{mouseReady=false});
-canvas.addEventListener('pointermove',e=>{if(mode!=='playing'||e.pointerType!=='mouse')return;if(!mouseReady){mouseReady=true;return}const factor=(world.state.zoom?.0015:.035)*settings.sensitivity;world.pan(Math.max(-45,Math.min(45,e.movementX))*factor,-Math.max(-45,Math.min(45,e.movementY))*factor)});
-canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)fire()});
+const canvas=$('#scene'),stick=$('#joystick'),knob=stick.querySelector('.joystick-knob');
+let pointer=null,axis={x:0,y:0},lastFrame=0;
+function releaseStick(){pointer=null;axis={x:0,y:0};knob.style.transform='translate(-50%, -50%)'}
+function moveStick(e){const box=stick.getBoundingClientRect(),radius=box.width*.34;axis=joystickVector(e.clientX-(box.left+box.width/2),e.clientY-(box.top+box.height/2),radius);knob.style.transform=`translate(calc(-50% + ${axis.x*radius}px),calc(-50% + ${axis.y*radius}px))`}
+stick.addEventListener('pointerdown',e=>{if(mode!=='playing'||pointer!==null)return;e.preventDefault();pointer=e.pointerId;stick.setPointerCapture(pointer);moveStick(e)});
+stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)moveStick(e)});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(event,e=>{if(e.pointerId===pointer)releaseStick()});
+window.addEventListener('blur',releaseStick);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick()});
+function steer(now){const dt=lastFrame?Math.min((now-lastFrame)/1000,.05):0;lastFrame=now;if(mode==='playing'&&pointer!==null){const speed=(world.state.zoom?.12:2.2)*settings.sensitivity;world.pan(axis.x*speed*dt,-axis.y*speed*dt)}requestAnimationFrame(steer)}requestAnimationFrame(steer);
+canvas.addEventListener('pointerdown',e=>{if(e.button===0)fire()});
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();zoom(!world.state.zoom)});
 window.addEventListener('keydown',e=>{if(mode!=='playing')return;if(e.key==='ArrowLeft')target(0);if(e.key==='ArrowRight')target(1);if(e.key===' '){e.preventDefault();zoom(!world.state.zoom)}if(e.key==='Enter'&&world.state.zoom){e.preventDefault();fire()}});
 function ambience(now){if(mode==='playing'&&world.state.zoom)updateChoice();if(mode==='playing'&&world.state.zoom&&now-lastSound>1500){tone(63,.13,.013);setTimeout(()=>{if(mode==='playing'&&world.state.zoom)tone(48,.17,.011)},180);lastSound=now;heartbeat++;if(heartbeat%2===0)breathe()}requestAnimationFrame(ambience)}requestAnimationFrame(ambience);
 
-if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('edit')==='1') import('./editor.js').then(({initEditor})=>initEditor({world,getSettings:()=>settings,setSettings:value=>{settings=value;world.configure(settings);document.documentElement.style.setProperty('--dev-ui-x',settings.uiX+'px');document.documentElement.style.setProperty('--dev-ui-y',settings.uiY+'px');document.documentElement.style.setProperty('--dev-ui-scale',settings.uiScale);const companion=document.querySelector('#rooftop-companion img');companion.style.transform=`translate(${settings.partnerX}px,${settings.partnerY}px) scale(${settings.partnerScale}) rotate(${settings.partnerAngle}deg)`;},start:()=>{if(mode==='intro')document.querySelector('#start').click()}})).catch(error=>{console.error(error);alert('편집기를 시작하지 못했습니다. nasai-cinematic에서 npm ci를 실행해 주세요.');});
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('edit')==='1') import('./editor.js').then(({initEditor})=>initEditor({world,getSettings:()=>settings,setSettings:value=>{settings=value;world.configure(settings);document.documentElement.style.setProperty('--dev-ui-x',settings.uiX+'px');document.documentElement.style.setProperty('--dev-ui-y',settings.uiY+'px');document.documentElement.style.setProperty('--dev-ui-scale',settings.uiScale);const companion=document.querySelector('.partner-portrait');companion.style.transform=`translate(${settings.partnerX}px,${settings.partnerY}px) scale(${settings.partnerScale}) rotate(${settings.partnerAngle}deg)`;},start:()=>{if(mode==='intro')document.querySelector('#start').click()}})).catch(error=>{console.error(error);alert('편집기를 시작하지 못했습니다. nasai-cinematic에서 npm ci를 실행해 주세요.');});
