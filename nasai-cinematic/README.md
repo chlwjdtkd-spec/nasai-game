@@ -22,3 +22,5 @@
 비행·명중 합성음 `assets/flight-impact.mp3`: [Whoosh Incoming Riser](https://pixabay.com/sound-effects/film-special-effects-whoosh-incoming-riser-245867/)를 3.2초로 편집하고 [Explosion with Debris](https://pixabay.com/sound-effects/horror-explosion-with-debris-494320/) 1초 이후를 이어 붙였다. 비행 중 음량은 점차 높인다. [Pixabay 이용 조건](https://pixabay.com/service/terms/)을 따른다.
 
 장전 후 격발 음원 `assets/rifle-load-fire.mp3`는 위 명시된 DennisH18 장전 부분 다음에 SuperPhat 격발 부분을 이어 붙였으며, 장전이 끝날 때 격발 섬광과 소리가 나오도록 했다.
+
+배경음: [Grime of the City — Psychronic](https://pixabay.com/music/electronic-grime-of-the-city-21860/), Pixabay Content License. 원본 음원은 단독 배포 제한으로 공개 저장소에 포함하지 않는다. 원본을 Pixabay에서 직접 내려받아 `assets/city-music.local.mp3`에 두면 작전 시작부터 반복 재생한다. 게임 안 버튼으로 끌 수 있다.

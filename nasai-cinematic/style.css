@@ -48,3 +48,5 @@ body:is([data-shot-phase="flight"],[data-shot-phase="impact"],[data-shot-phase="
 @keyframes first-person-smoke{0%{opacity:0}30%{opacity:.7}100%{opacity:0;transform:translate(-65%,-80%) scale(1.6)}}
 
 body[data-shot-phase="aim"] .first-person-weapon{animation:weapon-ready .26s ease-out both}body[data-shot-phase="aim"] .first-person-rail{animation:rail-ready .26s ease-out both}@keyframes weapon-ready{from{transform:translateY(65%)}to{transform:none}}@keyframes rail-ready{from{transform:translateY(600%)}to{transform:none}}
+
+.music-toggle{position:fixed;z-index:5;top:20px;right:4%;transform:translateY(42px);background:#14293ddd;border:1px solid #b1cdd055;color:#eaf5f1;border-radius:7px;padding:8px 11px;font-size:12px}.music-toggle:disabled{opacity:.6}
