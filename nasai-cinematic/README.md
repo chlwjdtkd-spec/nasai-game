@@ -18,3 +18,5 @@
 발사음 `assets/rifle-shot.mp3`: The Free Firearm Sound Library의 [Tikka Model T3 근거리 단발 녹음 W_29P.wav](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/blob/main/Prepared%20SFX/Tikka/W_29P.wav), 제작 Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney, [CC0 1.0](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary/blob/main/LICENSE). 원본 0.55초부터 2초를 발췌해 음량을 낮추고 MP3로 변환했다. 파일을 불러올 수 없는 경우 기존 합성음을 대신 사용한다.
 
 격발음 `assets/rifle-mix.mp3`: [SuperPhat의 Sniper Rifle](https://pixabay.com/sound-effects/film-special-effects-sniper-rifle-5989/) 격발과 [DennisH18의 sniper rifle](https://pixabay.com/sound-effects/film-special-effects-sniper-rifle-129927/) 앞부분 기계음을 혼합하고 음높이를 약 6% 낮췄다. 두 원본은 [Pixabay Content License](https://pixabay.com/service/terms/)에 따라 사용한다. 원본 음원은 포함하지 않는다.
+
+비행·명중 합성음 `assets/flight-impact.mp3`: [Whoosh Incoming Riser](https://pixabay.com/sound-effects/film-special-effects-whoosh-incoming-riser-245867/)를 3.2초로 편집하고 [Explosion with Debris](https://pixabay.com/sound-effects/horror-explosion-with-debris-494320/) 1초 이후를 이어 붙였다. 비행 중 음량은 점차 높인다. [Pixabay 이용 조건](https://pixabay.com/service/terms/)을 따른다.
