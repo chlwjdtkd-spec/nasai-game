@@ -1,4 +1,4 @@
-import {defaults,cleanSettings} from './editor-settings.mjs?v=2';
+import {defaults,cleanSettings} from './editor-settings.mjs?v=3';
 
 const $=s=>document.querySelector(s);
 const groups=[
