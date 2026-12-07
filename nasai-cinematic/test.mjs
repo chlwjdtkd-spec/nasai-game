@@ -6,7 +6,7 @@ test('첫 문항 두 선택지가 기존 엔진 값에 연결된다',()=>{const 
 test('각 답변은 보존된 399개 음식 엔진에 입력된다',()=>{assert.equal(foods.length,399);const q=mission();for(const i of [0,1]){const a=answerFor(q,i);assert.equal(engine.ranked(foods,a).length,399);assert.equal(Object.keys(a).length,1)}});
 
 import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-timeline.mjs';
-test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(260).phase,'muzzle');assert.equal(shotTimeline(500).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(3700).impact,true);assert.equal(shotTimeline(3700).done,false);assert.equal(shotTimeline(5480).done,true)});
+test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(1600).phase,'muzzle');assert.equal(shotTimeline(1840).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(5040).impact,true);assert.equal(shotTimeline(5040).done,false);assert.equal(shotTimeline(6820).done,true)});
 
 import {defaults,cleanSettings} from './editor-settings.mjs';
 test('편집 설정은 기본값을 유지하고 잘못된 입력을 제한한다',()=>{assert.deepEqual(cleanSettings(null),defaults);const x=cleanSettings({scopeFov:0,buildingScale:100,sensitivity:-2,partnerX:250,tint:'invalid',cameraY:NaN});assert.equal(x.scopeFov,1);assert.equal(x.buildingScale,3);assert.equal(x.sensitivity,.1);assert.equal(x.partnerX,250);assert.equal(x.tint,'#ffffff');assert.equal(x.cameraY,0)});

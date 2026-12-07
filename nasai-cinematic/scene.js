@@ -1,6 +1,6 @@
 // shortcut: the robot is a sprite until impact, then simplified 3D parts replace it.
 import * as THREE from 'three';
-import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-timeline.mjs?v=8';
+import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-timeline.mjs?v=9';
 import {floorAim} from './aim-gesture.mjs?v=2';
 import {defaults,cleanSettings} from './editor-settings.mjs';
 export function createScene(canvas){

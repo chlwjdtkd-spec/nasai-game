@@ -20,3 +20,5 @@
 격발음 `assets/rifle-mix.mp3`: [SuperPhat의 Sniper Rifle](https://pixabay.com/sound-effects/film-special-effects-sniper-rifle-5989/) 격발과 [DennisH18의 sniper rifle](https://pixabay.com/sound-effects/film-special-effects-sniper-rifle-129927/) 앞부분 기계음을 혼합하고 음높이를 약 6% 낮췄다. 두 원본은 [Pixabay Content License](https://pixabay.com/service/terms/)에 따라 사용한다. 원본 음원은 포함하지 않는다.
 
 비행·명중 합성음 `assets/flight-impact.mp3`: [Whoosh Incoming Riser](https://pixabay.com/sound-effects/film-special-effects-whoosh-incoming-riser-245867/)를 3.2초로 편집하고 [Explosion with Debris](https://pixabay.com/sound-effects/horror-explosion-with-debris-494320/) 1초 이후를 이어 붙였다. 비행 중 음량은 점차 높인다. [Pixabay 이용 조건](https://pixabay.com/service/terms/)을 따른다.
+
+장전 후 격발 음원 `assets/rifle-load-fire.mp3`는 위 명시된 DennisH18 장전 부분 다음에 SuperPhat 격발 부분을 이어 붙였으며, 장전이 끝날 때 격발 섬광과 소리가 나오도록 했다.
