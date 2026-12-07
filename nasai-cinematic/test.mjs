@@ -9,7 +9,7 @@ import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-t
 test('격발, 총알 비행, 명중과 답변 표시 순서가 유지된다',()=>{assert.equal(shotTimeline(0).phase,'aim');assert.equal(shotTimeline(1600).phase,'muzzle');assert.equal(shotTimeline(1840).phase,'flight');assert.equal(shotTimeline(1500).impact,false);assert.equal(shotTimeline(5040).impact,true);assert.equal(shotTimeline(5040).done,false);assert.equal(shotTimeline(6820).done,true)});
 
 import {defaults,cleanSettings} from './editor-settings.mjs';
-test('편집 설정은 기본값을 유지하고 잘못된 입력을 제한한다',()=>{assert.deepEqual(cleanSettings(null),defaults);const x=cleanSettings({scopeFov:0,buildingScale:100,sensitivity:-2,partnerX:250,tint:'invalid',cameraY:NaN});assert.equal(x.scopeFov,1);assert.equal(x.buildingScale,3);assert.equal(x.sensitivity,.1);assert.equal(x.partnerX,250);assert.equal(x.tint,'#ffffff');assert.equal(x.cameraY,0)});
+test('편집 설정은 기본값을 유지하고 잘못된 입력을 제한한다',()=>{assert.deepEqual(cleanSettings(null),defaults);assert.equal(defaults.scopeFov,15);const x=cleanSettings({scopeFov:0,buildingScale:100,sensitivity:-2,partnerX:250,tint:'invalid',cameraY:NaN});assert.equal(x.scopeFov,1);assert.equal(x.buildingScale,3);assert.equal(x.sensitivity,.1);assert.equal(x.partnerX,250);assert.equal(x.tint,'#ffffff');assert.equal(x.cameraY,0)});
 
 import {joystickVector,joystickDelta} from './joystick.mjs';
 test('조이스틱 방향과 대각선 거리는 반경을 넘지 않는다',()=>{assert.deepEqual(joystickVector(0,0,50),{x:0,y:0});assert.deepEqual(joystickVector(25,-25,50),{x:.5,y:-.5});const diagonal=joystickVector(100,100,50);assert.ok(Math.abs(Math.hypot(diagonal.x,diagonal.y)-1)<1e-10);assert.deepEqual(joystickVector(1,1,0),{x:0,y:0})});

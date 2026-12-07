@@ -1,9 +1,9 @@
-import {defaults,cleanSettings} from './editor-settings.mjs';
+import {defaults,cleanSettings} from './editor-settings.mjs?v=2';
 
 const $=s=>document.querySelector(s);
 const groups=[
  ['카메라',[['cameraX','좌우',-5,5,.1],['cameraY','높이',-5,5,.1],['cameraZ','거리',4,25,.1],['angleX','바라보는 방향 좌우',-5,5,.1],['angleY','바라보는 방향 상하',-5,5,.1]]],
- ['건물과 도시 배경',[['buildingX','좌우',-8,8,.1],['buildingY','상하',-5,5,.1],['buildingZ','거리',-8,8,.1],['buildingScale','크기',.3,2,.01],['scopeFov','조준경 시야각 (작을수록 확대)',1,12,.1]]],
+ ['건물과 도시 배경',[['buildingX','좌우',-8,8,.1],['buildingY','상하',-5,5,.1],['buildingZ','거리',-8,8,.1],['buildingScale','크기',.3,2,.01],['scopeFov','조준경 시야각 (작을수록 확대)',1,20,.1]]],
  ['로봇',[['robotX','좌우',-1,1,.01],['robotY','상하',-.5,.5,.01],['robotScale','크기',.3,2,.01],['robotAngle','방향',-75,75,1]]],
  ['옆 요원',[['partnerX','좌우',-500,500,1],['partnerY','상하',-400,400,1],['partnerScale','크기',.3,2,.01],['partnerAngle','방향',-45,45,1]]],
  ['색상과 UI',[['brightness','화면 밝기',.3,2,.01],['tint','배경 색조','color'],['uiX','UI 좌우',-500,500,1],['uiY','UI 상하',-400,400,1],['uiScale','UI 크기',.5,2,.01]]],

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {shotTimeline,shotCameraPosition,shotCurve,revealProgress} from './shot-timeline.mjs?v=9';
 import {floorAim} from './aim-gesture.mjs?v=2';
-import {defaults,cleanSettings} from './editor-settings.mjs';
+import {defaults,cleanSettings} from './editor-settings.mjs?v=2';
 export function createScene(canvas){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene(),stage=new THREE.Group(),camera=new THREE.PerspectiveCamera(40,1,.1,100);camera.position.set(0,0,12);scene.add(stage);let config={...defaults};
